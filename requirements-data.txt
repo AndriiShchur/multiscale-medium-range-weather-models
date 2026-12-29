@@ -1,0 +1,11 @@
+# Optional packages for ERA5 downloads, remapping and static fields.
+xarray
+netCDF4
+h5netcdf
+cdsapi>=0.7
+geopandas>=0.14
+pyogrio>=0.7
+shapely>=2
+pyproj
+meshio
+# Mesh regeneration additionally requires jigsawpy and the JIGSAW executable.

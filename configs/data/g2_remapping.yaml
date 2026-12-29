@@ -1,0 +1,35 @@
+# G2 operators: regular ERA5 grids -> nodes of the continuous G1 mesh.
+# All areas use CDS order [north, west, south, east].
+
+schema_version: "g2_remapping_operators_v2"
+
+paths:
+  mesh_npz: data/graph/uk/g1_smooth_geodesic_mesh.npz
+  output_npz: data/graph/uk/g2_remapping_operators.npz
+  visualisation_dir: outputs/g2_remapping
+
+sources:
+  - name: global_1deg
+    label: Global 1 degree
+    area: [90.0, -180.0, -90.0, 180.0]
+    resolution_deg: 1.0
+
+  - name: coverage_025deg
+    label: 0.25 degree source coverage
+    area: [75.0, -50.0, 30.0, 20.0]
+    resolution_deg: 0.25
+
+  - name: subroi_01deg
+    label: Sub-ROI 0.1 degree source coverage
+    area: [55.0, -3.5, 50.5, 1.5]
+    resolution_deg: 0.1
+
+# Smooth source confidence grows from zero at a data boundary to one inside
+# its valid coverage. These widths are source-transfer buffers, not mesh h.
+blending:
+  profile: smoothstep5
+  coverage_025deg_transition_km: 300.0
+  subroi_01deg_transition_km: 75.0
+
+diagnostics:
+  max_plot_nodes: 120000

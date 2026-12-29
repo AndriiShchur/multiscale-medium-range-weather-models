@@ -1,0 +1,16 @@
+schema_version: "g1_g2_static_graph_v2"
+
+paths:
+  mesh_npz: data/graph/ukr/g1_smooth_geodesic_mesh_ukr.npz
+  static_node_features_npz: data/graph/ukr/g1_static_node_features_ukr.npz
+  stats_json: data/stats/ukr/stats_g1_g2_ukr_1980_2013.json
+  output_npz: data/graph/ukr/g1_g2_static_graph_ukr.npz
+  visualisation_dir: outputs/ukr/g1_g2_static_graph
+
+edge_attributes:
+  earth_radius_km: 6371.0
+  # Directed base-edge attributes for G3 metric-aware attention.
+  names: [distance_km, bearing_sin, bearing_cos, h_ratio, log_distance, cross_scale_flag]
+
+diagnostics:
+  require_connected: true

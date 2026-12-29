@@ -1,0 +1,125 @@
+project:
+  root: "."
+
+experiment:
+  stage: "g3_a1_anchor_only"
+  name: "G3-LACR-A1 direct metric-aware anchors: Ukraine"
+
+runtime:
+  seed: 42
+  device: "auto"
+  torch:
+    allow_tf32: true
+    float32_matmul_precision: "high"
+  compile:
+    enabled: false
+    fullgraph: false
+    dynamic: false
+    fail_on_error: false
+
+data:
+  # Ukraine G1/G2 artifacts must be present at these paths on the training host.
+  shards_root: "data/shards_g1_g2_ukr"
+  static_graph_npz: "data/graph/ukr/g1_g2_static_graph_ukr.npz"
+  train_window: "tin2_tout40"
+  val_window: "tin2_tout40"
+  test_window: "tin2_tout40"
+  allowed_months: null
+  # Must match the G3 deterministic Tout=8 checkpoint.
+  include_source_weights: false
+
+loader:
+  dtype_out: "float16"
+  shuffle_train: true
+  shuffle_val: false
+  batch_size_train: 1
+  batch_size_val: 1
+  batch_size_test: 1
+  num_workers: 6
+  pin_memory: true
+  persistent_workers: true
+  cache_size_shards: 1
+  drop_last_train: false
+
+model:
+  name: "MeteoMesh-G3-LACR-A1-AnchorOnly-Ukraine"
+  embed_dim: 128
+  blocks: 4
+  heads_v: 4
+  heads_xy: 4
+  attn_drop_xy: 0.0
+  static_geo_ch: 4
+  static_pos2d_ch: 4
+  metric_edge_dim: 6
+  metric_edge_hidden_dim: 32
+
+backbone:
+  # Replace version_0/last.ckpt with the selected G3 Tout=8 checkpoint.
+  deterministic_ckpt: "lightning_logs/ukr/deterministic_g3_metric_attention_tout8_finetune_ukr/version_1/checkpoints/last.ckpt"
+  tout: 8
+  freeze_backbone: true
+
+anchor:
+  horizons: [8, 16, 24, 32, 40]
+  step_hours: 6
+  predict_window: 2
+  lead_embedding_dim: 32
+  hidden_dim: 192
+  graph_blocks: 1
+  prediction_mode: "residual_from_last_input"
+  anchor_weight: 1.0
+  tendency_weight: 0.05
+
+# Evaluation-region IDs weight the training objective; they are not model inputs.
+regions:
+  enabled: true
+  zone_id_key: "eval_region_id"
+  zones:
+    outer: 0
+    roi: 1
+    subroi: 2
+  loss_weight:
+    outer: 1.00
+    roi: 2.00
+    subroi: 2.50
+
+optim:
+  lr_anchor: 1.0e-4
+  weight_decay: 1.0e-4
+
+trainer:
+  max_epochs: 30
+  accelerator: "auto"
+  devices: 1
+  precision: "bf16-mixed"
+  gradient_clip_val: 1.0
+  accumulate_grad_batches: 4
+  enable_model_summary: false
+  log_every_n_steps: 50
+  check_val_every_n_epoch: 1
+  deterministic: null
+
+callbacks:
+  checkpoint:
+    enabled: true
+    monitor: "val_anchor_loss"
+    mode: "min"
+    save_top_k: 10
+    save_last: true
+    filename: "g3-lacr-a1-{epoch:02d}-{val_anchor_loss:.5f}"
+  early_stopping:
+    enabled: true
+    monitor: "val_anchor_loss"
+    mode: "min"
+    patience: 8
+  progress_bar:
+    enabled: true
+    refresh_rate: 10
+
+logging:
+  save_dir: "runs/ukr"
+  run_name: "lacr_g3_a1_anchor_only_ukr"
+  report_dir: "outputs/reproduced/ukr/training_logs"
+
+resume:
+  ckpt_path: null

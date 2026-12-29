@@ -1,0 +1,103 @@
+{
+  "source": "Historical training wall times reported for the G3 runs",
+  "provenance": "reported",
+  "hardware": "NVIDIA RTX PRO 6000 WS",
+  "epoch_time_scope": "Reported epoch wall time; training/validation/I/O breakdown not supplied",
+  "total_policy": "Preserve author-reported totals; also report epochs times rounded epoch duration",
+  "records": [
+    {
+      "experiment": "UKR",
+      "stage": "D4",
+      "model": "Deterministic G3 Tout=4",
+      "epochs": 14,
+      "epoch_seconds": 48316,
+      "reported_total_seconds": 676424,
+      "total_provenance": "14 checkpoint epochs times supplied epoch duration; corrected by author on 2026-12-04",
+      "previous_reported_epochs": 15,
+      "previous_reported_total_seconds": 724740
+    },
+    {
+      "experiment": "UKR",
+      "stage": "AR",
+      "model": "Deterministic G3 fine-tune Tout=8",
+      "epochs": 5,
+      "epoch_seconds": 48156,
+      "reported_total_seconds": 240780
+    },
+    {
+      "experiment": "UKR",
+      "stage": "A1",
+      "model": "G3 A1 anchors",
+      "epochs": 5,
+      "epoch_seconds": 89494,
+      "reported_total_seconds": 447470
+    },
+    {
+      "experiment": "UKR",
+      "stage": "A3",
+      "model": "G3 A3 static gate rollout-40",
+      "epochs": 5,
+      "epoch_seconds": 145038,
+      "reported_total_seconds": 725190
+    },
+    {
+      "experiment": "UKR",
+      "stage": "A4",
+      "model": "G3 A4 dynamic-band gate rollout-40",
+      "epochs": 5,
+      "epoch_seconds": 145041,
+      "reported_total_seconds": 725205
+    },
+    {
+      "experiment": "UK",
+      "stage": "D4",
+      "model": "Deterministic G3 Tout=4",
+      "epochs": 15,
+      "epoch_seconds": 52878,
+      "reported_total_seconds": 793170
+    },
+    {
+      "experiment": "UK",
+      "stage": "AR",
+      "model": "Deterministic G3 fine-tune Tout=8",
+      "epochs": 5,
+      "epoch_seconds": 52736,
+      "reported_total_seconds": 263682
+    },
+    {
+      "experiment": "UK",
+      "stage": "A1",
+      "model": "G3 A1 anchors",
+      "epochs": 5,
+      "epoch_seconds": 87990,
+      "reported_total_seconds": 439950
+    },
+    {
+      "experiment": "UK",
+      "stage": "A3",
+      "model": "G3 A3 static gate rollout-40",
+      "epochs": 5,
+      "epoch_seconds": 140256,
+      "reported_total_seconds": 701282
+    },
+    {
+      "experiment": "UK",
+      "stage": "A4",
+      "model": "G3 A4 dynamic-band gate rollout-40",
+      "epochs": 5,
+      "epoch_seconds": 141216,
+      "reported_total_seconds": 706080
+    }
+  ],
+  "notes": [
+    "UK AR and UK A3 reported totals exceed epochs times the rounded epoch duration by 2 seconds; retain both quantities.",
+    "The author clarified UKR D4 has 14 checkpoint epochs. The counted duration is 676424 seconds (7 days 19 hours 53 minutes 44 seconds), derived from the supplied epoch duration. The earlier 15-epoch total is retained only as historical metadata; a possibly lost epoch is not counted."
+  ],
+  "hardware_confirmation": {
+    "date": "2026-12-06",
+    "provenance": "author_confirmed_in_conversation",
+    "gpu_model": "NVIDIA RTX PRO 6000 WS",
+    "scope": "All historical model training stages in both UK and UKR experiments",
+    "gpu_count": "not specified"
+  }
+}

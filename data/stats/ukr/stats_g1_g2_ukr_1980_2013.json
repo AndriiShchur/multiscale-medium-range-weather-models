@@ -1,0 +1,1826 @@
+{
+  "schema_version": "g1_g2_stats_ukr_v1",
+  "description": "Train-only per-channel statistics after G2 remapping and source blending to the Ukraine G1 mesh.",
+  "config_path": "configs/data/g1_g2_stats_ukr.yaml",
+  "operators_path": "data/graph/ukr/g2_remapping_operators_ukr.npz",
+  "operators_schema_version": "g2_remapping_operators_v2",
+  "mesh_sha256": "d2b8d008b5a945a7e15921ca1e6c39948e5e66bb9c2ec4f3d23f0e873dd83e21",
+  "source_roots": {
+    "global_1deg": "data/raw/1deg",
+    "coverage_025deg": "data/raw/ukr/025deg",
+    "subroi_01deg": "data/raw/ukr/01deg"
+  },
+  "period": {
+    "start_year": 1980,
+    "end_year": 2013,
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "precipitation_transform": "log1p_nonnegative_after_g2_blend",
+  "N_mesh": 51438,
+  "order": [
+    "t2m",
+    "d2m",
+    "msl",
+    "u10",
+    "v10",
+    "skt",
+    "tp_log",
+    "t_850",
+    "u_850",
+    "v_850",
+    "r_850",
+    "z_850",
+    "t_500",
+    "u_500",
+    "v_500",
+    "r_500",
+    "z_500",
+    "t_300",
+    "u_300",
+    "v_300",
+    "r_300",
+    "z_300"
+  ],
+  "channel_names": [
+    "t2m@sfc",
+    "d2m@sfc",
+    "msl@sfc",
+    "u10@sfc",
+    "v10@sfc",
+    "skt@sfc",
+    "tp_log@sfc",
+    "t@850",
+    "u@850",
+    "v@850",
+    "r@850",
+    "z@850",
+    "t@500",
+    "u@500",
+    "v@500",
+    "r@500",
+    "z@500",
+    "t@300",
+    "u@300",
+    "v@300",
+    "r@300",
+    "z@300"
+  ],
+  "levels": [
+    "sfc",
+    "850",
+    "500",
+    "300"
+  ],
+  "vars_by_level": {
+    "sfc": [
+      "t2m",
+      "d2m",
+      "msl",
+      "u10",
+      "v10",
+      "skt",
+      "tp_log"
+    ],
+    "850": [
+      "t",
+      "u",
+      "v",
+      "r",
+      "z"
+    ],
+    "500": [
+      "t",
+      "u",
+      "v",
+      "r",
+      "z"
+    ],
+    "300": [
+      "t",
+      "u",
+      "v",
+      "r",
+      "z"
+    ]
+  },
+  "mean": [
+    286.97007136697965,
+    282.03208047286375,
+    101172.12548701621,
+    -0.3245565963208132,
+    0.16499674385498211,
+    287.69657070501773,
+    0.00011749322903098916,
+    280.7428984928698,
+    1.1636368906548011,
+    0.06930037923514752,
+    65.90693472197208,
+    14254.914867246978,
+    258.0116072815237,
+    6.667810091613621,
+    -0.07723871347197324,
+    43.538114639718884,
+    55447.54169508706,
+    232.7114412279017,
+    12.478512606734293,
+    -0.11121206519822725,
+    49.418825068499785,
+    91433.30328016463
+  ],
+  "std": [
+    15.145910140709294,
+    14.811470620799465,
+    1108.3002609360137,
+    5.290895579271255,
+    4.382790497163497,
+    15.991786661112302,
+    0.0003698946826683938,
+    12.16086373636095,
+    8.020639694956408,
+    5.812470414242672,
+    25.26972199447461,
+    1177.1933145801968,
+    10.827769364289718,
+    11.873154160505795,
+    8.59676844959598,
+    31.373301760722622,
+    2677.5002491811647,
+    9.34815172681252,
+    17.14944335712036,
+    12.844680280669273,
+    32.30036871987659,
+    4142.818911321897
+  ],
+  "count": [
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088,
+    2555234088
+  ],
+  "processed_months": [
+    {
+      "month": "1980-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1980-02",
+      "timestamps": 116
+    },
+    {
+      "month": "1980-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1980-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1980-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1980-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1980-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1980-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1980-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1980-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1980-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1980-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1981-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1981-02",
+      "timestamps": 112
+    },
+    {
+      "month": "1981-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1981-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1981-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1981-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1981-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1981-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1981-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1981-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1981-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1981-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1982-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1982-02",
+      "timestamps": 112
+    },
+    {
+      "month": "1982-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1982-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1982-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1982-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1982-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1982-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1982-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1982-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1982-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1982-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1983-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1983-02",
+      "timestamps": 112
+    },
+    {
+      "month": "1983-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1983-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1983-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1983-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1983-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1983-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1983-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1983-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1983-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1983-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1984-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1984-02",
+      "timestamps": 116
+    },
+    {
+      "month": "1984-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1984-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1984-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1984-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1984-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1984-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1984-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1984-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1984-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1984-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1985-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1985-02",
+      "timestamps": 112
+    },
+    {
+      "month": "1985-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1985-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1985-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1985-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1985-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1985-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1985-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1985-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1985-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1985-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1986-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1986-02",
+      "timestamps": 112
+    },
+    {
+      "month": "1986-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1986-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1986-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1986-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1986-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1986-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1986-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1986-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1986-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1986-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1987-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1987-02",
+      "timestamps": 112
+    },
+    {
+      "month": "1987-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1987-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1987-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1987-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1987-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1987-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1987-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1987-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1987-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1987-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1988-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1988-02",
+      "timestamps": 116
+    },
+    {
+      "month": "1988-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1988-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1988-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1988-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1988-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1988-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1988-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1988-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1988-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1988-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1989-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1989-02",
+      "timestamps": 112
+    },
+    {
+      "month": "1989-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1989-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1989-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1989-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1989-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1989-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1989-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1989-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1989-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1989-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1990-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1990-02",
+      "timestamps": 112
+    },
+    {
+      "month": "1990-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1990-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1990-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1990-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1990-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1990-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1990-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1990-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1990-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1990-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1991-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1991-02",
+      "timestamps": 112
+    },
+    {
+      "month": "1991-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1991-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1991-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1991-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1991-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1991-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1991-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1991-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1991-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1991-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1992-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1992-02",
+      "timestamps": 116
+    },
+    {
+      "month": "1992-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1992-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1992-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1992-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1992-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1992-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1992-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1992-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1992-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1992-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1993-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1993-02",
+      "timestamps": 112
+    },
+    {
+      "month": "1993-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1993-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1993-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1993-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1993-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1993-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1993-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1993-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1993-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1993-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1994-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1994-02",
+      "timestamps": 112
+    },
+    {
+      "month": "1994-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1994-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1994-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1994-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1994-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1994-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1994-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1994-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1994-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1994-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1995-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1995-02",
+      "timestamps": 112
+    },
+    {
+      "month": "1995-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1995-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1995-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1995-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1995-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1995-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1995-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1995-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1995-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1995-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1996-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1996-02",
+      "timestamps": 116
+    },
+    {
+      "month": "1996-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1996-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1996-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1996-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1996-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1996-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1996-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1996-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1996-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1996-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1997-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1997-02",
+      "timestamps": 112
+    },
+    {
+      "month": "1997-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1997-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1997-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1997-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1997-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1997-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1997-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1997-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1997-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1997-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1998-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1998-02",
+      "timestamps": 112
+    },
+    {
+      "month": "1998-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1998-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1998-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1998-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1998-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1998-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1998-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1998-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1998-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1998-12",
+      "timestamps": 124
+    },
+    {
+      "month": "1999-01",
+      "timestamps": 124
+    },
+    {
+      "month": "1999-02",
+      "timestamps": 112
+    },
+    {
+      "month": "1999-03",
+      "timestamps": 124
+    },
+    {
+      "month": "1999-04",
+      "timestamps": 120
+    },
+    {
+      "month": "1999-05",
+      "timestamps": 124
+    },
+    {
+      "month": "1999-06",
+      "timestamps": 120
+    },
+    {
+      "month": "1999-07",
+      "timestamps": 124
+    },
+    {
+      "month": "1999-08",
+      "timestamps": 124
+    },
+    {
+      "month": "1999-09",
+      "timestamps": 120
+    },
+    {
+      "month": "1999-10",
+      "timestamps": 124
+    },
+    {
+      "month": "1999-11",
+      "timestamps": 120
+    },
+    {
+      "month": "1999-12",
+      "timestamps": 124
+    },
+    {
+      "month": "2000-01",
+      "timestamps": 124
+    },
+    {
+      "month": "2000-02",
+      "timestamps": 116
+    },
+    {
+      "month": "2000-03",
+      "timestamps": 124
+    },
+    {
+      "month": "2000-04",
+      "timestamps": 120
+    },
+    {
+      "month": "2000-05",
+      "timestamps": 124
+    },
+    {
+      "month": "2000-06",
+      "timestamps": 120
+    },
+    {
+      "month": "2000-07",
+      "timestamps": 124
+    },
+    {
+      "month": "2000-08",
+      "timestamps": 124
+    },
+    {
+      "month": "2000-09",
+      "timestamps": 120
+    },
+    {
+      "month": "2000-10",
+      "timestamps": 124
+    },
+    {
+      "month": "2000-11",
+      "timestamps": 120
+    },
+    {
+      "month": "2000-12",
+      "timestamps": 124
+    },
+    {
+      "month": "2001-01",
+      "timestamps": 124
+    },
+    {
+      "month": "2001-02",
+      "timestamps": 112
+    },
+    {
+      "month": "2001-03",
+      "timestamps": 124
+    },
+    {
+      "month": "2001-04",
+      "timestamps": 120
+    },
+    {
+      "month": "2001-05",
+      "timestamps": 124
+    },
+    {
+      "month": "2001-06",
+      "timestamps": 120
+    },
+    {
+      "month": "2001-07",
+      "timestamps": 124
+    },
+    {
+      "month": "2001-08",
+      "timestamps": 124
+    },
+    {
+      "month": "2001-09",
+      "timestamps": 120
+    },
+    {
+      "month": "2001-10",
+      "timestamps": 124
+    },
+    {
+      "month": "2001-11",
+      "timestamps": 120
+    },
+    {
+      "month": "2001-12",
+      "timestamps": 124
+    },
+    {
+      "month": "2002-01",
+      "timestamps": 124
+    },
+    {
+      "month": "2002-02",
+      "timestamps": 112
+    },
+    {
+      "month": "2002-03",
+      "timestamps": 124
+    },
+    {
+      "month": "2002-04",
+      "timestamps": 120
+    },
+    {
+      "month": "2002-05",
+      "timestamps": 124
+    },
+    {
+      "month": "2002-06",
+      "timestamps": 120
+    },
+    {
+      "month": "2002-07",
+      "timestamps": 124
+    },
+    {
+      "month": "2002-08",
+      "timestamps": 124
+    },
+    {
+      "month": "2002-09",
+      "timestamps": 120
+    },
+    {
+      "month": "2002-10",
+      "timestamps": 124
+    },
+    {
+      "month": "2002-11",
+      "timestamps": 120
+    },
+    {
+      "month": "2002-12",
+      "timestamps": 124
+    },
+    {
+      "month": "2003-01",
+      "timestamps": 124
+    },
+    {
+      "month": "2003-02",
+      "timestamps": 112
+    },
+    {
+      "month": "2003-03",
+      "timestamps": 124
+    },
+    {
+      "month": "2003-04",
+      "timestamps": 120
+    },
+    {
+      "month": "2003-05",
+      "timestamps": 124
+    },
+    {
+      "month": "2003-06",
+      "timestamps": 120
+    },
+    {
+      "month": "2003-07",
+      "timestamps": 124
+    },
+    {
+      "month": "2003-08",
+      "timestamps": 124
+    },
+    {
+      "month": "2003-09",
+      "timestamps": 120
+    },
+    {
+      "month": "2003-10",
+      "timestamps": 124
+    },
+    {
+      "month": "2003-11",
+      "timestamps": 120
+    },
+    {
+      "month": "2003-12",
+      "timestamps": 124
+    },
+    {
+      "month": "2004-01",
+      "timestamps": 124
+    },
+    {
+      "month": "2004-02",
+      "timestamps": 116
+    },
+    {
+      "month": "2004-03",
+      "timestamps": 124
+    },
+    {
+      "month": "2004-04",
+      "timestamps": 120
+    },
+    {
+      "month": "2004-05",
+      "timestamps": 124
+    },
+    {
+      "month": "2004-06",
+      "timestamps": 120
+    },
+    {
+      "month": "2004-07",
+      "timestamps": 124
+    },
+    {
+      "month": "2004-08",
+      "timestamps": 124
+    },
+    {
+      "month": "2004-09",
+      "timestamps": 120
+    },
+    {
+      "month": "2004-10",
+      "timestamps": 124
+    },
+    {
+      "month": "2004-11",
+      "timestamps": 120
+    },
+    {
+      "month": "2004-12",
+      "timestamps": 124
+    },
+    {
+      "month": "2005-01",
+      "timestamps": 124
+    },
+    {
+      "month": "2005-02",
+      "timestamps": 112
+    },
+    {
+      "month": "2005-03",
+      "timestamps": 124
+    },
+    {
+      "month": "2005-04",
+      "timestamps": 120
+    },
+    {
+      "month": "2005-05",
+      "timestamps": 124
+    },
+    {
+      "month": "2005-06",
+      "timestamps": 120
+    },
+    {
+      "month": "2005-07",
+      "timestamps": 124
+    },
+    {
+      "month": "2005-08",
+      "timestamps": 124
+    },
+    {
+      "month": "2005-09",
+      "timestamps": 120
+    },
+    {
+      "month": "2005-10",
+      "timestamps": 124
+    },
+    {
+      "month": "2005-11",
+      "timestamps": 120
+    },
+    {
+      "month": "2005-12",
+      "timestamps": 124
+    },
+    {
+      "month": "2006-01",
+      "timestamps": 124
+    },
+    {
+      "month": "2006-02",
+      "timestamps": 112
+    },
+    {
+      "month": "2006-03",
+      "timestamps": 124
+    },
+    {
+      "month": "2006-04",
+      "timestamps": 120
+    },
+    {
+      "month": "2006-05",
+      "timestamps": 124
+    },
+    {
+      "month": "2006-06",
+      "timestamps": 120
+    },
+    {
+      "month": "2006-07",
+      "timestamps": 124
+    },
+    {
+      "month": "2006-08",
+      "timestamps": 124
+    },
+    {
+      "month": "2006-09",
+      "timestamps": 120
+    },
+    {
+      "month": "2006-10",
+      "timestamps": 124
+    },
+    {
+      "month": "2006-11",
+      "timestamps": 120
+    },
+    {
+      "month": "2006-12",
+      "timestamps": 124
+    },
+    {
+      "month": "2007-01",
+      "timestamps": 124
+    },
+    {
+      "month": "2007-02",
+      "timestamps": 112
+    },
+    {
+      "month": "2007-03",
+      "timestamps": 124
+    },
+    {
+      "month": "2007-04",
+      "timestamps": 120
+    },
+    {
+      "month": "2007-05",
+      "timestamps": 124
+    },
+    {
+      "month": "2007-06",
+      "timestamps": 120
+    },
+    {
+      "month": "2007-07",
+      "timestamps": 124
+    },
+    {
+      "month": "2007-08",
+      "timestamps": 124
+    },
+    {
+      "month": "2007-09",
+      "timestamps": 120
+    },
+    {
+      "month": "2007-10",
+      "timestamps": 124
+    },
+    {
+      "month": "2007-11",
+      "timestamps": 120
+    },
+    {
+      "month": "2007-12",
+      "timestamps": 124
+    },
+    {
+      "month": "2008-01",
+      "timestamps": 124
+    },
+    {
+      "month": "2008-02",
+      "timestamps": 116
+    },
+    {
+      "month": "2008-03",
+      "timestamps": 124
+    },
+    {
+      "month": "2008-04",
+      "timestamps": 120
+    },
+    {
+      "month": "2008-05",
+      "timestamps": 124
+    },
+    {
+      "month": "2008-06",
+      "timestamps": 120
+    },
+    {
+      "month": "2008-07",
+      "timestamps": 124
+    },
+    {
+      "month": "2008-08",
+      "timestamps": 124
+    },
+    {
+      "month": "2008-09",
+      "timestamps": 120
+    },
+    {
+      "month": "2008-10",
+      "timestamps": 124
+    },
+    {
+      "month": "2008-11",
+      "timestamps": 120
+    },
+    {
+      "month": "2008-12",
+      "timestamps": 124
+    },
+    {
+      "month": "2009-01",
+      "timestamps": 124
+    },
+    {
+      "month": "2009-02",
+      "timestamps": 112
+    },
+    {
+      "month": "2009-03",
+      "timestamps": 124
+    },
+    {
+      "month": "2009-04",
+      "timestamps": 120
+    },
+    {
+      "month": "2009-05",
+      "timestamps": 124
+    },
+    {
+      "month": "2009-06",
+      "timestamps": 120
+    },
+    {
+      "month": "2009-07",
+      "timestamps": 124
+    },
+    {
+      "month": "2009-08",
+      "timestamps": 124
+    },
+    {
+      "month": "2009-09",
+      "timestamps": 120
+    },
+    {
+      "month": "2009-10",
+      "timestamps": 124
+    },
+    {
+      "month": "2009-11",
+      "timestamps": 120
+    },
+    {
+      "month": "2009-12",
+      "timestamps": 124
+    },
+    {
+      "month": "2010-01",
+      "timestamps": 124
+    },
+    {
+      "month": "2010-02",
+      "timestamps": 112
+    },
+    {
+      "month": "2010-03",
+      "timestamps": 124
+    },
+    {
+      "month": "2010-04",
+      "timestamps": 120
+    },
+    {
+      "month": "2010-05",
+      "timestamps": 124
+    },
+    {
+      "month": "2010-06",
+      "timestamps": 120
+    },
+    {
+      "month": "2010-07",
+      "timestamps": 124
+    },
+    {
+      "month": "2010-08",
+      "timestamps": 124
+    },
+    {
+      "month": "2010-09",
+      "timestamps": 120
+    },
+    {
+      "month": "2010-10",
+      "timestamps": 124
+    },
+    {
+      "month": "2010-11",
+      "timestamps": 120
+    },
+    {
+      "month": "2010-12",
+      "timestamps": 124
+    },
+    {
+      "month": "2011-01",
+      "timestamps": 124
+    },
+    {
+      "month": "2011-02",
+      "timestamps": 112
+    },
+    {
+      "month": "2011-03",
+      "timestamps": 124
+    },
+    {
+      "month": "2011-04",
+      "timestamps": 120
+    },
+    {
+      "month": "2011-05",
+      "timestamps": 124
+    },
+    {
+      "month": "2011-06",
+      "timestamps": 120
+    },
+    {
+      "month": "2011-07",
+      "timestamps": 124
+    },
+    {
+      "month": "2011-08",
+      "timestamps": 124
+    },
+    {
+      "month": "2011-09",
+      "timestamps": 120
+    },
+    {
+      "month": "2011-10",
+      "timestamps": 124
+    },
+    {
+      "month": "2011-11",
+      "timestamps": 120
+    },
+    {
+      "month": "2011-12",
+      "timestamps": 124
+    },
+    {
+      "month": "2012-01",
+      "timestamps": 124
+    },
+    {
+      "month": "2012-02",
+      "timestamps": 116
+    },
+    {
+      "month": "2012-03",
+      "timestamps": 124
+    },
+    {
+      "month": "2012-04",
+      "timestamps": 120
+    },
+    {
+      "month": "2012-05",
+      "timestamps": 124
+    },
+    {
+      "month": "2012-06",
+      "timestamps": 120
+    },
+    {
+      "month": "2012-07",
+      "timestamps": 124
+    },
+    {
+      "month": "2012-08",
+      "timestamps": 124
+    },
+    {
+      "month": "2012-09",
+      "timestamps": 120
+    },
+    {
+      "month": "2012-10",
+      "timestamps": 124
+    },
+    {
+      "month": "2012-11",
+      "timestamps": 120
+    },
+    {
+      "month": "2012-12",
+      "timestamps": 124
+    },
+    {
+      "month": "2013-01",
+      "timestamps": 124
+    },
+    {
+      "month": "2013-02",
+      "timestamps": 112
+    },
+    {
+      "month": "2013-03",
+      "timestamps": 124
+    },
+    {
+      "month": "2013-04",
+      "timestamps": 120
+    },
+    {
+      "month": "2013-05",
+      "timestamps": 124
+    },
+    {
+      "month": "2013-06",
+      "timestamps": 120
+    },
+    {
+      "month": "2013-07",
+      "timestamps": 124
+    },
+    {
+      "month": "2013-08",
+      "timestamps": 124
+    },
+    {
+      "month": "2013-09",
+      "timestamps": 120
+    },
+    {
+      "month": "2013-10",
+      "timestamps": 124
+    },
+    {
+      "month": "2013-11",
+      "timestamps": 120
+    },
+    {
+      "month": "2013-12",
+      "timestamps": 124
+    }
+  ],
+  "skipped_months": []
+}

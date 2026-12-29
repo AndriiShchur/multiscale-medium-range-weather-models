@@ -1,0 +1,77 @@
+# Monthly horizon-flexible shards for the continuous G1 geometry and G2 data stream.
+schema_version: "g1_g2_shards_v1"
+
+paths:
+  static_graph_npz: data/graph/uk/g1_g2_static_graph.npz
+  operators_npz: data/graph/uk/g2_remapping_operators.npz
+  stats_npz: data/stats/uk/stats_g1_g2_1980_2013.npz
+  # Set an external absolute path here when local project storage is insufficient.
+  # output_root: data/shards_g1_g2
+  output_root: data/shards_g1_g2
+  visualisation_dir: outputs/g1_g2_shard_viz
+
+sources:
+  global_1deg:
+    raw_root: data/raw/1deg
+  coverage_025deg:
+    raw_root: data/raw/025deg
+  subroi_01deg:
+    raw_root: data/raw/01deg
+
+splits:
+  train:
+    start_year: 1980
+    end_year: 2013
+  val:
+    start_year: 2014
+    end_year: 2023
+  test:
+    start_year: 2024
+    end_year: 2024
+
+calendar:
+  months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+window_storage:
+  tin_max: 2
+  tout_max: 40
+  stride: 1
+  right_context_steps: auto
+  expected_dt_seconds: 21600
+
+manifests:
+  enabled: true
+  overwrite: true
+  windows:
+    - name: tin2_tout4
+      tin: 2
+      tout: 4
+      stride: 1
+    - name: tin2_tout8
+      tin: 2
+      tout: 8
+      stride: 1
+    - name: tin2_tout40
+      tin: 2
+      tout: 40
+      stride: 1
+
+write:
+  dtype: float16
+  overwrite_shards: false
+  save_meta_json: true
+
+runtime:
+  skip_missing_months: false
+  fail_fast: true
+  verbose: true
+
+visualisation:
+  enabled: true
+  sample_shard:
+    split: test
+    month_id: "2024-01"
+    channel: t2m@sfc
+    time_index: null
+    max_nodes: 25000
+    point_size: 3

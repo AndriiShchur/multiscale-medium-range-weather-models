@@ -1,0 +1,68 @@
+# ERA5 0.25 degree source for the Ukraine ROI.
+# CDS area order: [North, West, South, East].
+# The requested box extends at least 300 km beyond Ukraine, so the G2
+# 0.25 degree -> global 1 degree smooth transfer does not occur inside
+# the Ukrainian target region.
+
+name: era5_region_025deg_ukr
+
+output_dir: data/raw/ukr/025deg
+overwrite: false
+max_retries: 3
+retry_sleep_seconds: 30
+
+years:
+  start: 1980
+  end: 2024
+
+months: null
+
+# Ukraine approximately spans 44.4..52.4 N and 22.1..40.2 E.
+# This 0.25 degree-aligned halo is [57 N, 17 E, 40 N, 45 E].
+area: [57.0, 17.0, 40.0, 45.0]
+grid: [0.25, 0.25]
+time: ["00:00", "06:00", "12:00", "18:00"]
+
+cds:
+  client_kwargs: {}
+  request:
+    product_type: reanalysis
+    format_key: data_format
+    format_value: netcdf # netcdf_legacy
+    download_format: unarchived
+    list_values: true
+
+components:
+  surface:
+    enabled: true
+    cds_dataset: reanalysis-era5-single-levels
+    subdir: surface
+    filename_template: "surface_{year}_{month}.nc"
+    variables:
+      - 2m_temperature
+      - 2m_dewpoint_temperature
+      - mean_sea_level_pressure
+      - 10m_u_component_of_wind
+      - 10m_v_component_of_wind
+      - skin_temperature
+
+  precipitation:
+    enabled: true
+    cds_dataset: reanalysis-era5-single-levels
+    subdir: surface
+    filename_template: "surface_p_{year}_{month}.nc"
+    variables:
+      - total_precipitation
+
+  pressure_levels:
+    enabled: true
+    cds_dataset: reanalysis-era5-pressure-levels
+    subdir: pressure_levels
+    filename_template: "pressure_{year}_{month}.nc"
+    levels: ["850", "500", "300"]
+    variables:
+      - temperature
+      - u_component_of_wind
+      - v_component_of_wind
+      - relative_humidity
+      - geopotential

@@ -1,0 +1,16 @@
+# Install the CUDA stack with scripts/setup/setup_training_env.sh first.
+torch==2.8.0
+pytorch-lightning==2.4.0
+torchmetrics
+torch-scatter==2.1.2
+triton==3.4.0; sys_platform == "linux"
+numpy>=1.26,<3
+pandas>=2,<4
+scipy>=1.11,<2
+PyYAML>=6,<7
+matplotlib>=3.8,<4
+tqdm>=4.66,<5
+ipykernel>=6,<8
+threadpoolctl>=3.1,<4
+nbformat>=5.9,<6
+nbclient>=0.9,<1

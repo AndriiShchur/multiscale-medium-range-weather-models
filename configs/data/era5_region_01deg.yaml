@@ -1,0 +1,72 @@
+# ERA5 download config for era5_region_01deg
+# Area order follows CDS convention: [North, West, South, East].
+# High-resolution England / local sub-ROI at 0.1 degree.
+
+name: era5_region_01deg
+
+output_dir: data/raw/01deg
+overwrite: false
+max_retries: 3
+retry_sleep_seconds: 30
+
+years:
+  start: 1980
+  end: 2024
+
+# Omit or set to null to download all months.
+# For seasonal October-March downloads, use: [10, 11, 12, 1, 2, 3]
+months: null
+
+area: [55.0, -3.5, 50.5, 1.5]
+grid: [0.1, 0.1]
+time: ["00:00", "06:00", "12:00", "18:00"]
+
+cds:
+  client_kwargs: {}
+
+  request:
+    product_type: reanalysis
+
+    # Recommended for compatibility with older ERA5 NetCDF-processing pipelines.
+    # Change format_value to "netcdf" if you explicitly want the newer NetCDF output.
+    format_key: data_format
+    format_value: netcdf_legacy
+    download_format: unarchived
+
+    # Keep true for the modern CDS API request style.
+    list_values: true
+
+components:
+  surface:
+    enabled: true
+    cds_dataset: reanalysis-era5-single-levels
+    subdir: surface
+    filename_template: "surface_{year}_{month}.nc"
+    variables:
+      - 2m_temperature
+      - 2m_dewpoint_temperature
+      - mean_sea_level_pressure
+      - 10m_u_component_of_wind
+      - 10m_v_component_of_wind
+      - skin_temperature
+
+  precipitation:
+    enabled: true
+    cds_dataset: reanalysis-era5-single-levels
+    subdir: surface
+    filename_template: "surface_p_{year}_{month}.nc"
+    variables:
+      - total_precipitation
+
+  pressure_levels:
+    enabled: true
+    cds_dataset: reanalysis-era5-pressure-levels
+    subdir: pressure_levels
+    filename_template: "pressure_{year}_{month}.nc"
+    levels: ["850", "500", "300"]
+    variables:
+      - temperature
+      - u_component_of_wind
+      - v_component_of_wind
+      - relative_humidity
+      - geopotential

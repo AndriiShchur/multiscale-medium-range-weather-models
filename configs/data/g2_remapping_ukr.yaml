@@ -1,0 +1,36 @@
+# G2 operators: regular ERA5 source grids -> nodes of the Ukraine G1 mesh.
+# Areas use CDS order: [north, west, south, east]. The regional boxes are
+# source-coverage halos and must match the associated ERA5 download configs.
+
+schema_version: "g2_remapping_operators_v2"
+
+paths:
+  mesh_npz: data/graph/ukr/g1_smooth_geodesic_mesh_ukr.npz
+  output_npz: data/graph/ukr/g2_remapping_operators_ukr.npz
+  visualisation_dir: outputs/ukr/g2_remapping
+
+sources:
+  - name: global_1deg
+    label: Global 1 degree
+    area: [90.0, -180.0, -90.0, 180.0]
+    resolution_deg: 1.0
+
+  - name: coverage_025deg
+    label: Ukraine 0.25 degree source coverage
+    area: [57.0, 17.0, 40.0, 45.0]
+    resolution_deg: 0.25
+
+  - name: subroi_01deg
+    label: Kyiv Oblast 0.1 degree source coverage
+    area: [53.5, 27.5, 47.5, 34.0]
+    resolution_deg: 0.1
+
+# Smooth source confidence grows from zero at a regional data boundary to one
+# inside valid coverage. These are source-transfer buffers, not G1 mesh h.
+blending:
+  profile: smoothstep5
+  coverage_025deg_transition_km: 275.0
+  subroi_01deg_transition_km: 75.0
+
+diagnostics:
+  max_plot_nodes: 120000

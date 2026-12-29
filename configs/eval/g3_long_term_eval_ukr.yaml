@@ -1,0 +1,63 @@
+project:
+  root: .
+
+data:
+  shards_root: data/shards_g1_g2_ukr
+  static_graph_npz: data/graph/ukr/g1_g2_static_graph_ukr.npz
+  stats_npz: data/stats/ukr/stats_g1_g2_ukr_1980_2013.npz
+  val_window: tin2_tout40
+  test_window: tin2_tout40
+  validation_years: [2014, 2023]
+  test_years: [2024, 2024]
+  include_source_weights: false
+  batch_size: 1
+  num_workers: 2
+  pin_memory: true
+  persistent_workers: false
+  dtype_out: float32
+  cache_size_shards: 1
+
+rollout:
+  horizon_steps: 40
+  backbone_tout: 8
+  step_hours: 6
+
+checkpoints:
+  deterministic: lightning_logs/ukr/deterministic_g3_metric_attention_tout8_finetune_ukr/version_1/checkpoints/last.ckpt
+  a1: lightning_logs/ukr/lacr_g3_a1_anchor_only_ukr/version_0/checkpoints/last.ckpt
+  a3: lightning_logs/ukr/lacr_g3_a3_static_gate_rollout40_ukr/version_0/checkpoints/last.ckpt
+  a4: lightning_logs/ukr/lacr_g3_a4_dynamic_band_gate_rollout40_ukr/version_0/checkpoints/last.ckpt
+
+alpha:
+  min: 0.0
+  max: 1.0
+  # Global and channel x anchor-step x evaluation-region calibration.
+  # Region IDs are only validation-fitted post-processing metadata.
+  region_id_key: eval_region_id
+  shrinkage_to_global: 0.0
+
+spaces:
+  graph:
+    roi_025deg: [1]
+    roi_plus_subroi: [1, 2]
+    subroi_01deg: [2]
+  grid:
+    subroi_01deg:
+      # Kyiv Oblast evaluation target in CDS order: [north, west, south, east].
+      area: [52.3, 28.7, 48.7, 32.6]
+      resolution_deg: 0.1
+      source_graph_space: subroi_01deg
+      knn_k: 16
+      knn_chunk: 8192
+      cache_npz: data/graph/ukr/idw_g3_kyiv_oblast_01deg_k16.npz
+
+evaluation:
+  # Null and stride 1 evaluate every available example in each split.
+  max_validation_batches: null
+  validation_sample_stride: 1
+  max_test_batches: null
+  test_sample_stride: 1
+  precision_amp: true
+
+outputs:
+  root: outputs/reproduced/ukr/evaluation_long_term_g3

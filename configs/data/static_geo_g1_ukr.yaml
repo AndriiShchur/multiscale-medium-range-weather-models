@@ -1,0 +1,42 @@
+# Static geographical source fields for the Ukraine G1/G2 stream.
+# Area convention: [north, west, south, east]. The regional areas must match
+# the corresponding ERA5 source-coverage configs, not the graph target boxes.
+
+paths:
+  dem_path: data/dem/ETOPO1_Bed_g_gmt4.grd
+  natural_earth:
+    ocean_dir: data/natural_earth/ne_10m_ocean
+    lakes_dir: data/natural_earth/ne_10m_lakes
+    rivers_dir: data/natural_earth/ne_10m_rivers_lake_centerlines
+  output_dir: data/static/ukr/g1
+  visualisation_dir: outputs/ukr/g1_static_data
+
+build:
+  overwrite: false
+  dem_pad_deg: 1.5
+  river_buffer_m: 2000.0
+  earth_radius_m: 6371000.0
+  output_filename: geo_static.npz
+  channels: [elev_z, slope_z, relief_z, water_bin]
+
+levels:
+  - key: global_1deg
+    name: GLOBAL_1deg
+    label: Global 1 degree
+    step_deg: 1.0
+    area: [90.0, -180.0, -90.0, 180.0]
+    output_subdir: 1deg
+
+  - key: coverage_025deg
+    name: UKRAINE_COVERAGE_025deg
+    label: Ukraine 0.25 degree source coverage
+    step_deg: 0.25
+    area: [57.0, 17.0, 40.0, 45.0]
+    output_subdir: 025deg
+
+  - key: subroi_01deg
+    name: KYIV_COVERAGE_01deg
+    label: Kyiv Oblast 0.1 degree source coverage
+    step_deg: 0.1
+    area: [53.5, 27.5, 47.5, 34.0]
+    output_subdir: 01deg

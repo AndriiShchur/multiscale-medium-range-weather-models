@@ -1,0 +1,36 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.ipynb_checkpoints/
+.env
+*.env
+.cdsapirc
+*.log
+/docs/
+/runs/
+/build/
+/dist/
+
+# Track regional graph assets and fitted statistics. Keep only guides elsewhere.
+/data/**
+!/data/**/
+!/data/**/README.md
+!/data/graph/uk/*.npz
+!/data/graph/ukr/*.npz
+/data/graph/*/idw_*.npz
+!/data/stats/uk/*.json
+!/data/stats/ukr/*.json
+!/data/stats/uk/*.npz
+!/data/stats/ukr/*.npz
+
+# Generated results and local notebook output
+/outputs/**
+!/outputs/**/
+!/outputs/README.md
+!/outputs/reference/*/*/README.md
+!/outputs/reproduced/README.md
+isra_lorenz96_outputs/
+
+# checkpoints
+/lightning_logs/

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multiscale-medium-range-weather-models"
+version = "0.1.0"
+readme = "README.md"
+license = {file = "LICENSE"}
+description = "G3 multiscale graph weather forecasting: autoregression, direct anchors, calibration and learned gates for UK and Ukraine"
+requires-python = ">=3.10"
+dependencies = [
+  "torch==2.8.0", "pytorch-lightning==2.4.0", "torchmetrics", "torch-scatter==2.1.2",
+  "numpy>=1.26,<3", "pandas>=2,<4", "scipy>=1.11,<2", "PyYAML>=6,<7",
+  "matplotlib>=3.8,<4", "tqdm>=4.66,<5", "ipykernel>=6,<8",
+  "threadpoolctl>=3.1,<4", "nbformat>=5.9,<6", "nbclient>=0.9,<1",
+  "triton==3.4.0; sys_platform == 'linux'",
+]
+
+[project.optional-dependencies]
+data = ["xarray", "netCDF4", "h5netcdf", "cdsapi>=0.7", "geopandas>=0.14", "pyogrio>=0.7", "shapely>=2", "pyproj", "meshio"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

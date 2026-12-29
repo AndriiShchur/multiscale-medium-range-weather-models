@@ -1,0 +1,44 @@
+# Static geographical source fields for the G1/G2 stream.
+# Area convention: [lat_max, lon_min, lat_min, lon_max].
+# The 0.5 degree source is intentionally omitted: it adds no spatial coverage
+# beyond the 0.25 degree field and would obscure the G1/G2 ablation.
+
+paths:
+  dem_path: data/dem/ETOPO1_Bed_g_gmt4.grd
+  natural_earth:
+    ocean_dir: data/natural_earth/ne_10m_ocean
+    lakes_dir: data/natural_earth/ne_10m_lakes
+    rivers_dir: data/natural_earth/ne_10m_rivers_lake_centerlines
+  output_dir: data/static/g1
+  visualisation_dir: outputs/g1_static_data
+
+build:
+  overwrite: false
+  dem_pad_deg: 1.5
+  river_buffer_m: 2000.0
+  earth_radius_m: 6371000.0
+  output_filename: geo_static.npz
+  channels: [elev_z, slope_z, relief_z, water_bin]
+
+levels:
+  - key: global_1deg
+    name: GLOBAL_1deg
+    label: Global 1 degree
+    step_deg: 1.0
+    # Match the full ERA5 1 degree grid used by G2 operators exactly.
+    area: [90.0, -180.0, -90.0, 180.0]
+    output_subdir: 1deg
+
+  - key: coverage_025deg
+    name: COVERAGE_025deg
+    label: 0.25 degree source coverage
+    step_deg: 0.25
+    area: [75.0, -50.0, 30.0, 20.0]
+    output_subdir: 025deg
+
+  - key: subroi_01deg
+    name: SUBROI_01deg
+    label: Sub-ROI 0.1 degree source coverage
+    step_deg: 0.1
+    area: [55.0, -3.5, 50.5, 1.5]
+    output_subdir: 01deg
