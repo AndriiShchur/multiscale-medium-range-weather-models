@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the models, notebooks or analysis tools."
+type: software
+title: "Multiscale Medium-Range Weather Models"
+version: "1.0.0"
+authors:
+  - family-names: Shchur
+    given-names: Andrii
+  - family-names: Skarga-Bandurova
+    given-names: Inna
+repository-code: "https://github.com/AndriiShchur/multiscale-medium-range-weather-models"
+license: MIT
+keywords:
+  - weather forecasting
+  - graph neural networks
+  - autoregressive forecasting
+  - forecast calibration
+  - initial-state re-anchoring
+  - Lorenz-96

@@ -17,6 +17,19 @@ rollout, direct anchors, fitted corrections, learned gates and output-only combi
 | `lightning_logs/{uk,ukr}/` | Local checkpoints and optional training records |
 | [outputs](outputs/README.md) | Local results and optional reference files |
 
+## Reference data
+
+**ISRA weather forecasts, model checkpoints and Lorenz-96 trajectories**, version 1.0.0.
+Reserved Zenodo DOI [10.5281/zenodo.25755312](https://doi.org/10.5281/zenodo.25755312).
+The DOI will resolve after publication.
+
+Extract the archives into a common directory, preserving their internal paths.
+Use `checkpoints.zip` for the eight weather checkpoints and `lorenz96.zip` for
+the R0–R5 inputs. For temperature analysis, use `origins_and_metadata.zip`
+and both `val` and `test` archives for the selected region. The dataset README
+gives the analysis command. To regenerate the wind and precipitation forecasts,
+follow [the forecast attribution workflow](scripts/analysis/README.md#forecast-attribution).
+
 ## Quick start
 
 Run from the repository root. Check the Git checkout on CPU with Python 3.10+ and Git LFS.

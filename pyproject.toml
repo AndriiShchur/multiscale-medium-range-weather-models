@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "multiscale-medium-range-weather-models"
-version = "0.1.0"
+version = "1.0.0"
 readme = "README.md"
 license = {file = "LICENSE"}
 description = "G3 multiscale graph weather forecasting: autoregression, direct anchors, calibration and learned gates for UK and Ukraine"
