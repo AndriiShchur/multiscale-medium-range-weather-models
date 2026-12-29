@@ -1,5 +1,8 @@
 # Multiscale Medium-Range Weather Models
 
+[![Software DOI 10.5281/zenodo.25767691](https://img.shields.io/badge/Software_DOI-10.5281%2Fzenodo.25767691-176B87)](https://doi.org/10.5281/zenodo.25767691)
+[![Dataset DOI 10.5281/zenodo.25755312](https://img.shields.io/badge/Dataset_DOI-10.5281%2Fzenodo.25755312-287B50)](https://doi.org/10.5281/zenodo.25755312)
+
 G3 forecasts 22 atmospheric variables on global graphs refined over the UK or Ukraine.
 An eight-step model produces ten-day forecasts in 40 six-hour steps. Compare autoregressive
 rollout, direct anchors, fitted corrections, learned gates and output-only combinations.
@@ -97,6 +100,16 @@ directory. The eight reference checkpoints are listed in
 
 D4 initialises D8 during training. A2 uses the A1 anchors and fitted coefficients
 from `data/stats/<region>/`, so it has no separate checkpoint.
+
+## Citation
+
+Cite the software if you use the code and the dataset if you use the archived
+forecasts, checkpoints or trajectories. Cite both if you use both resources.
+
+- **Software** — Shchur, A., & Skarga-Bandurova, I. (2026). *Multiscale Medium-Range Weather Models* (Version 1.0.0). Zenodo. [10.5281/zenodo.25767691](https://doi.org/10.5281/zenodo.25767691)
+- **Dataset** — Shchur, A., & Skarga-Bandurova, I. (2026). *Initial-State Re-Anchoring (ISRA): Weather Forecasts, Model Checkpoints and Lorenz-96 Trajectories* (Version 1.0.0). Zenodo. [10.5281/zenodo.25755312](https://doi.org/10.5281/zenodo.25755312)
+
+See [CITATION.cff](CITATION.cff) for machine-readable citation metadata.
 
 ## Licence
 

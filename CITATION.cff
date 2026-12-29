@@ -3,6 +3,8 @@ message: "Please cite this software when using the models, notebooks or analysis
 type: software
 title: "Multiscale Medium-Range Weather Models"
 version: "1.0.0"
+date-released: "2026-12-29"
+doi: "10.5281/zenodo.25767691"
 authors:
   - family-names: Shchur
     given-names: Andrii
@@ -17,3 +19,14 @@ keywords:
   - forecast calibration
   - initial-state re-anchoring
   - Lorenz-96
+references:
+  - type: data
+    title: "Initial-State Re-Anchoring (ISRA): Weather Forecasts, Model Checkpoints and Lorenz-96 Trajectories"
+    authors:
+      - family-names: Shchur
+        given-names: Andrii
+      - family-names: Skarga-Bandurova
+        given-names: Inna
+    version: "1.0.0"
+    year: 2026
+    doi: "10.5281/zenodo.25755312"
