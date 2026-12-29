@@ -19,16 +19,29 @@ rollout, direct anchors, fitted corrections, learned gates and output-only combi
 
 ## Reference data
 
-**ISRA weather forecasts, model checkpoints and Lorenz-96 trajectories**, version 1.0.0.
-Reserved Zenodo DOI [10.5281/zenodo.25755312](https://doi.org/10.5281/zenodo.25755312).
-The DOI will resolve after publication.
+**Initial-State Re-Anchoring (ISRA): Weather Forecasts, Model Checkpoints and Lorenz-96 Trajectories**
 
-Extract the archives into a common directory, preserving their internal paths.
-Use `checkpoints.zip` for the eight weather checkpoints and `lorenz96.zip` for
-the R0–R5 inputs. For temperature analysis, use `origins_and_metadata.zip`
-and both `val` and `test` archives for the selected region. The dataset README
-gives the analysis command. To regenerate the wind and precipitation forecasts,
-follow [the forecast attribution workflow](scripts/analysis/README.md#forecast-attribution).
+Zenodo, version 1.0.0 · DOI [10.5281/zenodo.25755312](https://doi.org/10.5281/zenodo.25755312)
+
+Analyse saved forecasts on CPU without checkpoints or ERA5 shards. For the UK (`uk`)
+or Ukraine (`ukr`), download `origins_and_metadata.zip` and the `val` and `test` archives
+for one variable. For example, use `u10_ukr_val.zip` and `u10_ukr_test.zip` for eastward
+wind over Ukraine. Extract all three into the same directory and run the command in
+the dataset README.
+
+| Prefix | Variable | Unit |
+| --- | --- | --- |
+| `t2m` | 2 m air temperature | K |
+| `u10` | 10 m eastward wind component | m/s |
+| `v10` | 10 m northward wind component | m/s |
+| `tp` | Total precipitation in the hour ending at each forecast valid time | mm |
+
+The `float32` arrays have axes (forecast origin, lead, node). The 40 leads run from
+6 to 240 hours at six-hour intervals. Use `SHA256SUMS_downloads.txt` to verify downloads.
+
+To [regenerate forecasts](scripts/analysis/README.md#forecast-attribution), extract
+`checkpoints.zip` at the repository root. For Lorenz-96 replay, extract `lorenz96.zip`
+under `data/` to populate `data/lorenz96/` with runs R0-R5.
 
 ## Quick start
 
@@ -43,8 +56,8 @@ python scripts/checks/verify_bundle.py --code-only
 For [Lorenz-96](scripts/analysis/README.md#lorenz-96), use `generate` to simulate new
 trajectories or `replay` to refit on the six archived inputs. Both modes run on CPU.
 
-For weather evaluation, place the separate `lightning_logs/` directory at the repository
-root. The training setup targets Linux with an NVIDIA GPU and CUDA 12.8.
+For weather inference, check that the eight [reference checkpoints](#local-checkpoints)
+are in `lightning_logs/`. The training setup targets Linux with an NVIDIA GPU and CUDA 12.8.
 
 ```bash
 bash scripts/setup/setup_training_env.sh
